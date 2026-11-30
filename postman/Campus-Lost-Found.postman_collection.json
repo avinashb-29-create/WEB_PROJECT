@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "Campus Lost and Found Portal API",
+    "_postman_id": "a6d1e78b-8c5a-4db3-9a5a-portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "itemId",
+      "value": "PASTE_ITEM_ID"
+    },
+    {
+      "key": "claimId",
+      "value": "PASTE_CLAIM_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Register new user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test.student@example.com\",\n  \"password\": \"Test1234\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@campus.edu\",\n  \"password\": \"Student@123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "4. Get all open items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "5. Search items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?q=wallet&sort=newest"
+      }
+    },
+    {
+      "name": "6. Create item (authorized)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Test headphones",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Electronics",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Black headphones with a red case",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Library",
+              "type": "text"
+            },
+            {
+              "key": "itemDate",
+              "value": "2026-11-30",
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "value": "found",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "7. Get one item",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "8. Update item status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"returned\"}"
+        },
+        "url": "{{baseUrl}}/api/items/{{itemId}}/status"
+      }
+    },
+    {
+      "name": "9. Submit claim",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"itemId\":\"{{itemId}}\",\"message\":\"I can identify the unique sticker on this item.\"}"
+        },
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "10. Unauthorized protected route (expect 401)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/mine"
+      }
+    },
+    {
+      "name": "11. Invalid registration (expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"\",\"email\":\"not-an-email\",\"password\":\"123\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    }
+  ]
+}

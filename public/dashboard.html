@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <a class="brand" href="/">
+            🎒 Campus<span>Connect</span>
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/report.html">Report item</a>
+        </nav>
+
+        <div id="navActions"></div>
+
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="page-wrap wide">
+
+        <!-- Dashboard Heading -->
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">YOUR SPACE</span>
+
+                <h1>My dashboard</h1>
+
+                <p class="muted" id="welcomeText">
+                    Manage your listings and claims.
+                </p>
+            </div>
+
+            <a class="btn btn-primary" href="/report.html">
+                + Report item
+            </a>
+
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="hidden"></div>
+
+        <!-- My Listings -->
+        <section>
+
+            <h2>My listings</h2>
+
+            <div id="myItems" class="items-grid"></div>
+
+        </section>
+
+        <!-- Submitted Claims -->
+        <section class="dashboard-section">
+
+            <h2>Claims I've submitted</h2>
+
+            <div id="myClaims" class="claim-list"></div>
+
+        </section>
+
+        <!-- Received Claims -->
+        <section class="dashboard-section">
+
+            <h2>Claims on my items</h2>
+
+            <div id="receivedClaims" class="claim-list"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Dashboard JavaScript -->
+    <script type="module" src="/js/dashboard.js"></script>
+
+</body>
+</html>

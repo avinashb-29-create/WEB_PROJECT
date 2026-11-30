@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css/styles.css">
+</head>
+
+<body class="auth-body">
+
+    <!-- Brand -->
+    <a class="brand auth-brand" href="/">
+        🎒 Campus<span>Connect</span>
+    </a>
+
+    <!-- Login Form -->
+    <main class="auth-card">
+
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h1>Login to your account</h1>
+
+        <p class="muted">
+            Continue helping lost items find their way home.
+        </p>
+
+        <form id="loginForm" class="stack-form">
+
+            <!-- Email -->
+            <label>
+                Email address
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                >
+            </label>
+
+            <!-- Password -->
+            <label>
+                Password
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    minlength="6"
+                    placeholder="Your password"
+                >
+            </label>
+
+            <!-- Login Button -->
+            <button class="btn btn-primary full" type="submit">
+                Login
+            </button>
+
+            <!-- Error or Success Message -->
+            <p id="formMessage" class="message"></p>
+
+        </form>
+
+        <!-- Register Link -->
+        <p class="auth-switch">
+            New here?
+            <a href="/register.html">Create an account</a>
+        </p>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>
